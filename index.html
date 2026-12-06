@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <p>Hello {{ username or "guest" }} !</p>
+    <p>Drop here a comment about the situation:</p>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('index') }}">
+        <table role="presentation">
+            <tr>
+                <td><label for="username">User Name</label></td>
+                <td><input id="username" name="username" value="{{ form_username }}" required></td>
+            </tr>
+            <tr>
+                <td><label for="hashtags">Hashtags</label></td>
+                <td><input id="hashtags" name="hashtags" value="{{ hashtags }}"></td>
+            </tr>
+            <tr>
+                <td><label for="comment">Comment</label></td>
+                <td><textarea id="comment" name="comment" placeholder="Enter comment here..." rows="4" cols="40" required>{{ comment }}</textarea></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><button type="submit">Send Comment</button></td>
+            </tr>
+        </table>
+    </form>
+
+    <h2>Search Comments:</h2>
+    {% include "_search_form.html" %}
+
+    <h2>Recent Posts</h2>
+    {% include "_comments_table.html" %}
+{% endblock %}

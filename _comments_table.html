@@ -1,0 +1,14 @@
+<table>
+    {% for post in comments %}
+        <tr>
+            <td>
+                <strong>{{ post.author }}</strong>
+                <div class="date">{{ post.datetime }}</div>
+            </td>
+            <td>
+                <div class="comment-text">{{ post.text }}</div>
+                {% if post.hashtags %}<div class="hashtags">{{ post.hashtags }}</div>{% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>

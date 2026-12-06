@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}My Python Comment Board{% endblock %}</title>
+    <style>
+        body { padding: 1rem; }
+        table { border-collapse: collapse; }
+        th, td { padding: 0.4rem 0.65rem; text-align: left; vertical-align: top; }
+        .date { color: #666; }
+        .hashtags { color: #0645ad; }
+        .comment-text { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Python Comment Board</h1>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
